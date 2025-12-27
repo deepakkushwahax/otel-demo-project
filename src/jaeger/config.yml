@@ -1,0 +1,27 @@
+service:
+  extensions: [health_check]
+
+extensions:
+  health_check: {}
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+      http:
+
+processors:
+  batch:
+
+exporters:
+  debug:
+
+storage:
+  type: memory
+
+query:
+  base-path: /jaeger
+
+collector:
+  grpc:
+    host-port: 0.0.0.0:14250
